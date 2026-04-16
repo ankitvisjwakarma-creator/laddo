@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Laddo ❤️</title>
+
+<style>
+body{
+  margin:0;
+  text-align:center;
+  font-family:Poppins;
+  color:white;
+  overflow:hidden;
+  background:black;
+}
+
+/* STARS */
+.star{
+  position:fixed;
+  width:2px;
+  height:2px;
+  background:white;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:0.3;}
+  to{opacity:1;}
+}
+
+/* TIMER */
+#timer{
+  font-size:80px;
+  margin-top:100px;
+  text-shadow:0 0 20px pink;
+}
+
+/* WISH */
+#wish{
+  font-size:50px;
+  text-shadow:0 0 20px #ff4e88,0 0 40px #ff4e88;
+  animation:zoom 2s;
+}
+@keyframes zoom{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+/* CAKE */
+#cakeImg{
+  width:260px;
+  border-radius:20px;
+  box-shadow:0 0 40px pink;
+  cursor:pointer;
+}
+
+/* SPARKLES */
+.spark{
+  position:fixed;
+  color:gold;
+  animation:fall 3s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(100vh);}
+}
+
+/* BOOK */
+.page{
+  display:none;
+  margin-top:40px;
+  font-size:22px;
+}
+.page img{
+  width:250px;
+  border-radius:20px;
+  box-shadow:0 0 20px pink;
+}
+
+/* BUTTON */
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4e88;
+  color:white;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+.hidden{display:none;}
+
+</style>
+</head>
+
+<body>
+
+<div id="timer">10</div>
+
+<div id="wish" class="hidden">🎉 Happy Birthday Laddo ❤️🎂</div>
+
+<div id="cakeSection" class="hidden">
+  <h2>Tap to cut your cake 🎂</h2>
+  <img src="cake.jpg" id="cakeImg">
+</div>
+
+<!-- LOVE BOOK -->
+<div id="book" class="hidden">
+
+  <!-- COVER -->
+  <div class="page" style="display:block;">
+    <h1>This is for you, my Laddo ❤️</h1>
+    <p>Tap Next to open 💖</p>
+  </div>
+
+  <!-- PAGES -->
+  <div class="page">
+    <img src="img1.jpg">
+    <p>My Laddo ❤️, you are my everything.</p>
+  </div>
+
+  <div class="page">
+    <img src="img2.jpg">
+    <p>Even far, you are always with me 💭</p>
+  </div>
+
+  <div class="page">
+    <img src="img3.jpg">
+    <p>I miss you every moment 🥺</p>
+  </div>
+
+  <div class="page">
+    <img src="img4.jpg">
+    <p>Your smile is my happiness 💖</p>
+  </div>
+
+  <div class="page">
+    <img src="img5.jpg">
+    <p>Happy Birthday my love 🎂❤️</p>
+  </div>
+
+  <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<script>
+
+// STARS
+for(let i=0;i<120;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  document.body.appendChild(s);
+}
+
+// TIMER
+let t=10;
+let timer=setInterval(()=>{
+  t--;
+  document.getElementById("timer").innerHTML=t;
+
+  if(t==0){
+    clearInterval(timer);
+    document.getElementById("timer").style.display="none";
+
+    showWish();
+    fireworks();
+  }
+},1000);
+
+// WISH
+function showWish(){
+  let w=document.getElementById("wish");
+  w.classList.remove("hidden");
+
+  setTimeout(()=>{
+    w.style.display="none";
+    document.getElementById("cakeSection").classList.remove("hidden");
+    sparkles();
+  },4000);
+}
+
+// FIREWORKS
+function fireworks(){
+  setInterval(()=>{
+    let f=document.createElement("div");
+    f.innerHTML="🎆";
+    f.style.position="fixed";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*80+"vh";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  },300);
+}
+
+// SPARKLES
+function sparkles(){
+  setInterval(()=>{
+    let s=document.createElement("div");
+    s.innerHTML="✨";
+    s.className="spark";
+    s.style.left=Math.random()*100+"vw";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),3000);
+  },200);
+}
+
+// CAKE CUT
+document.getElementById("cakeImg").onclick=function(){
+  this.style.transform="scale(0.8) rotate(-10deg)";
+  this.style.transition="1s";
+
+  setTimeout(()=>{
+    this.style.opacity="0";
+    openBook();
+  },800);
+};
+
+// OPEN BOOK
+function openBook(){
+  document.getElementById("cakeSection").style.display="none";
+  document.getElementById("book").classList.remove("hidden");
+  showPage();
+}
+
+// BOOK LOGIC
+let i=0;
+let pages=document.getElementsByClassName("page");
+
+function showPage(){
+  for(let j=0;j<pages.length;j++){
+    pages[j].style.display="none";
+  }
+  pages[i].style.display="block";
+}
+
+function nextPage(){
+  i++;
+  if(i < pages.length){
+    showPage();
+  }
+}
+
+</script>
+
+</body>
+</html>
